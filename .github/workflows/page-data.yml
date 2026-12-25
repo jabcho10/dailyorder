@@ -7,14 +7,15 @@
 name: page-data
 
 on:
-  schedule:
-    # 21:30 UTC = 미국장 마감(16:00 ET, 서머타임) 후 1시간 30분. 한국시간 06:30.
-    # 다음 개장(22:30 KST)까지 16시간 여유가 있다. slippage-probe 와 같은 시각.
-    - cron: "30 21 * * 1-5"
+  # 2026-12-26 자동 실행 중단. 다시 켜려면 아래 schedule·push 블록의 주석을 푼다.
+  # schedule:
+  #   # 21:30 UTC = 미국장 마감(16:00 ET, 서머타임) 후 1시간 30분. 한국시간 06:30.
+  #   # 다음 개장(22:30 KST)까지 16시간 여유가 있다. slippage-probe 와 같은 시각.
+  #   - cron: "30 21 * * 1-5"
   workflow_dispatch:        # 수동 실행 버튼
-  push:
-    branches: [main]        # 코드가 바뀌면 검증 후 페이지를 다시 배포한다
-                            # (봇이 GITHUB_TOKEN 으로 만든 커밋은 워크플로를 다시 트리거하지 않는다)
+  # push:
+  #   branches: [main]        # 코드가 바뀌면 검증 후 페이지를 다시 배포한다
+  #                           # (봇이 GITHUB_TOKEN 으로 만든 커밋은 워크플로를 다시 트리거하지 않는다)
 
 permissions:
   contents: write           # 갱신된 CSV·data.json 을 커밋하기 위해 필요
